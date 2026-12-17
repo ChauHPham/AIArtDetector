@@ -36,7 +36,8 @@ def predict():
         return jsonify(result)
     
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        app.logger.exception("Prediction failed")
+        return jsonify({'error': 'An internal error has occurred'}), 500
 
 @app.route('/health')
 def health():
